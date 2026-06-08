@@ -1,0 +1,48 @@
+seed: 42
+device: cuda
+
+model:
+  dino_variant: dinov2_vitl14
+  dino_feature_dim: 1024
+  sam_checkpoint: checkpoints/sam_vit_h_4b8939.pth
+  sam_model_type: vit_h
+  use_mobilesam: false
+
+anomaly:
+  road_lower_fraction: 0.30
+  k_prototypes: 5
+  ema_momentum: 0.90
+  buffer_size: 100
+  recompute_every: 10
+  temperature_tau: 0.50
+  threshold: 0.50
+  positive_threshold: 0.80
+  negative_threshold: 0.20
+  max_positive_points: 32
+  max_negative_points: 32
+
+threat:
+  spatial_weight: 0.40
+  scale_weight: 0.30
+  feature_weight: 0.30
+  high_threat_threshold: 0.60
+  camera_height_m: 1.2
+  focal_px: 900
+  horizon_y: 260
+  alpha_width: 0.4
+
+tcat:
+  hidden_dim: 512
+  num_layers: 6
+  num_heads: 8
+  ff_dim: 2048
+  dropout: 0.1
+  sequence_length: 2
+
+training:
+  batch_size: 32
+  epochs: 80
+  lr: 0.0003
+  weight_decay: 0.0001
+  smoothness_lambda: 0.1
+  data_root: data
